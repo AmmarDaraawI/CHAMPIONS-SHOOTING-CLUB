@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>نادي الأبطال للرماية والصيد | النتائج المباشرة</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+    
+    <style>
+        :root {
+            --bg-base: #0b0f17;
+            --bg-card: #131b2a;
+            --border-color: #233148;
+            --bono-color: #10b981;
+            --bono-glow: rgba(16, 185, 129, 0.4);
+            --zero-color: #ef4444;
+            --zero-glow: rgba(239, 68, 68, 0.4);
+            --pending-color: #1e293b;
+            --gold-accent: #f59e0b;
+            --text-main: #f8fafc;
+            --text-dim: #94a3b8;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Tajawal', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-base);
+            color: var(--text-main);
+            min-height: 100vh;
+            padding: 12px;
+            overflow-x: hidden;
+        }
+
+        header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(135deg, #131b2a 0%, #1e293b 100%);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 14px 20px;
+            margin-bottom: 12px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+        }
+
+        .brand-section {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .target-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #f97316 25%, #1e293b 26%, #1e293b 50%, #f97316 51%, #f97316 75%, #1e293b 76%);
+            border: 2px solid #ea580c;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 16px rgba(249, 115, 22, 0.35);
+        }
+
+        .header-title h1 {
+            font-size: 1.25rem;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .live-badge {
+            background-color: #ef4444;
+            color: white;
+            font-size: 0.65rem;
+            font-weight: 800;
+            padding: 2px 8px;
+            border-radius: 20px;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .live-dot {
+            width: 6px;
+            height: 6px;
+            background: white;
+            border-radius: 50%;
+        }
+
+        .header-subtitle {
+            font-size: 0.75rem;
+            color: var(--text-dim);
+            margin-top: 2px;
+        }
+
+        .controls-section {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            background-color: #1e293b;
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 7px 12px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            border-radius: 8px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn:hover { background-color: #334155; }
+
+        .btn-gold {
+            background: linear-gradient(135deg, #d97706, #f59e0b);
+            border-color: #b45309;
+            color: #0b0f17;
+            font-weight: 900;
+        }
+
+        .btn-pdf {
+            background: linear-gradient(135deg, #be123c, #e11d48);
+            border-color: #9f1239;
+            color: white;
+        }
+
+        .btn-cloud {
+            background: linear-gradient(135deg, #2563eb, #3b82f6);
+            border-color: #1d4ed8;
+            color: white;
+        }
+
+        .status-pill {
+            font-size: 0.75rem;
+            padding: 6px 10px;
+            border-radius: 8px;
+            background: rgba(30, 41, 59, 0.8);
+            border: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .cloud-indicator {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #94a3b8;
+        }
+
+        .cloud-indicator.connected {
+            background: #10b981;
+            box-shadow: 0 0 8px #10b981;
+        }
+
+        .legend-bar {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 8px 14px;
+            margin-bottom: 12px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.78rem;
+            gap: 8px;
+        }
+
+        .legend-items {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .badge-box {
+            width: 20px;
+            height: 20px;
+            border-radius: 4px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 0.8rem;
+            color: white;
+        }
+
+        .badge-bono {
+            background: var(--bono-color);
+            box-shadow: 0 0 8px var(--bono-glow);
+        }
+
+        .badge-zero {
+            background: var(--zero-color);
+            box-shadow: 0 0 8px var(--zero-glow);
+        }
+
+        .badge-pending {
+            background: var(--pending-color);
+            border: 1px dashed #334155;
+        }
+
+        .table-wrapper {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .table-scroll {
+            overflow-x: auto;
+            max-width: 100%;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            text-align: center;
+            font-size: 0.8rem;
+        }
+
+        thead th {
+            background-color: #1e293b;
+            color: var(--text-dim);
+            padding: 10px 4px;
+            font-weight: 700;
+            border-bottom: 2px solid var(--border-color);
+            white-space: nowrap;
+        }
+
+        thead th.th-target { min-width: 34px; }
+
+        th.sticky-col, td.sticky-col {
+            position: sticky;
+            right: 0;
+            z-index: 10;
+            background-color: #162032;
+            min-width: 200px;
+            max-width: 200px;
+            text-align: right;
+            padding: 8px 10px;
+            border-left: 2px solid #334155;
+        }
+
+        thead th.sticky-col { background-color: #1e293b; z-index: 12; }
+
+        th.sticky-total, td.sticky-total {
+            position: sticky;
+            left: 0;
+            z-index: 10;
+            background-color: #131d2e;
+            min-width: 75px;
+            border-right: 2px solid #334155;
+        }
+
+        thead th.sticky-total { background-color: #1e293b; z-index: 12; }
+
+        tbody tr:nth-child(even) { background-color: rgba(255, 255, 255, 0.02); }
+        tbody tr:nth-child(even) td.sticky-col { background-color: #192438; }
+
+        td {
+            padding: 6px 3px;
+            border-bottom: 1px solid var(--border-color);
+            vertical-align: middle;
+        }
+
+        .shooter-meta { 
+            display: flex; 
+            align-items: center; 
+            justify-content: space-between;
+            gap: 6px; 
+            width: 100%;
+        }
+
+        .shooter-name-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            overflow: hidden;
+            flex-grow: 1;
+        }
+
+        .rank-number {
+            font-size: 0.7rem;
+            font-weight: 800;
+            background: #1e293b;
+            color: #94a3b8;
+            border-radius: 4px;
+            width: 22px;
+            height: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .shooter-name {
+            font-weight: 700;
+            color: var(--text-main);
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .shooter-name.disqualified {
+            text-decoration: line-through;
+            color: #ef4444;
+            opacity: 0.75;
+        }
+
+        .penalty-badge {
+            font-size: 0.85rem;
+            display: inline-flex;
+            align-items: center;
+            margin-right: 4px;
+            letter-spacing: -2px;
+            flex-shrink: 0;
+            user-select: none;
+        }
+
+        .penalty-btn {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 4px;
+            padding: 1px 5px;
+            font-size: 0.7rem;
+            color: #94a3b8;
+            cursor: pointer;
+            display: none;
+            flex-shrink: 0;
+        }
+
+        .penalty-btn:hover { background: rgba(255, 255, 255, 0.15); color: white; }
+        body.admin-mode .penalty-btn { display: inline-block; }
+
+        .score-cell {
+            width: 28px;
+            height: 28px;
+            margin: auto;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 0.9rem;
+            user-select: none;
+            background: var(--pending-color);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .score-cell.bono {
+            background: #10b981 !important;
+            box-shadow: 0 0 10px var(--bono-glow);
+            border-color: #34d399;
+        }
+
+        .score-cell.zero {
+            background: #ef4444 !important;
+            box-shadow: 0 0 10px var(--zero-glow);
+            border-color: #f87171;
+        }
+
+        body.viewer-mode .score-cell {
+            pointer-events: none !important;
+            cursor: default !important;
+        }
+
+        body.admin-mode .score-cell {
+            cursor: pointer !important;
+            pointer-events: auto !important;
+        }
+
+        .total-score { font-weight: 900; font-size: 1rem; color: var(--gold-accent); }
+        .shots-count { font-size: 0.65rem; color: var(--text-dim); }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(4px);
+            z-index: 100;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .modal-overlay.active { display: flex; }
+
+        .modal-card {
+            background: #131b2a;
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            width: 100%;
+            max-width: 480px;
+            padding: 20px;
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 10px;
+        }
+
+        .modal-close {
+            background: transparent;
+            border: none;
+            color: #94a3b8;
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+
+        .input-group { margin-bottom: 12px; }
+        .input-group label { display: block; font-size: 0.8rem; color: var(--text-dim); margin-bottom: 4px; }
+        .input-text {
+            width: 100%;
+            background: #0b0f17;
+            border: 1px solid var(--border-color);
+            color: white;
+            padding: 10px 12px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            outline: none;
+        }
+
+        .names-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+            max-height: 50vh;
+            overflow-y: auto;
+        }
+
+        #qrcode-box {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: white;
+            padding: 16px;
+            border-radius: 12px;
+            margin: 16px auto;
+            width: 220px;
+            height: 220px;
+        }
+
+        #print-report-container {
+            display: none;
+        }
+
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #print-report-container, #print-report-container * {
+                visibility: visible;
+            }
+            #print-report-container {
+                display: block !important;
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                color: #0f172a;
+                background: white;
+                padding: 20px;
+            }
+            .report-header {
+                text-align: center;
+                border-bottom: 2px solid #0f172a;
+                padding-bottom: 12px;
+                margin-bottom: 20px;
+            }
+            .report-table {
+                width: 100%;
+                border-collapse: collapse;
+                margin-top: 15px;
+            }
+            .report-table th, .report-table td {
+                border: 1px solid #cbd5e1;
+                padding: 10px 12px;
+                text-align: center;
+                font-size: 0.95rem;
+            }
+            .report-table th {
+                background: #f1f5f9 !important;
+                font-weight: 800;
+            }
+            .rank-podium-1 { background-color: #fef3c7 !important; font-weight: bold; }
+            .rank-podium-2 { background-color: #f1f5f9 !important; font-weight: bold; }
+            .rank-podium-3 { background-color: #ffedd5 !important; font-weight: bold; }
+        }
+    </style>
+</head>
+<body class="viewer-mode">
+
+    <header>
+        <div class="brand-section">
+            <div class="target-icon">
+                <span style="font-weight:900; font-size:1rem; color:white;">25</span>
+            </div>
+            <div class="header-title">
+                <h1>نادي الأبطال للرماية والصيد <span class="live-badge"><span class="live-dot"></span> مباشر</span></h1>
+                <div class="header-subtitle" id="live-time-stamp">بطولة الرماية المفتوحة (25 طبق)</div>
+            </div>
+        </div>
+
+        <div class="controls-section">
+            <div class="status-pill" id="cloud-pill">
+                <span class="cloud-indicator" id="cloud-status-dot"></span>
+                <span id="cloud-status-text">جاري الاتصال بالسحابة...</span>
+            </div>
+
+            <button class="btn" id="sort-toggle-btn" onclick="toggleSortMode()">
+                <span>📊 الترتيب: حسب الرقم (#)</span>
+            </button>
+
+            <button class="btn" onclick="openShareModal()">
+                <span>📱 شارك الرابط (QR)</span>
+            </button>
+
+            <button class="btn btn-pdf" onclick="generateOfficialReport()">
+                <span>📄 تقرير البطولة (PDF)</span>
+            </button>
+
+            <button class="btn btn-gold" id="auth-btn" onclick="toggleAdminPrompt()">
+                <span>🔒 لوحة الحكم</span>
+            </button>
+        </div>
+    </header>
+
+    <div class="legend-bar">
+        <div class="legend-items">
+            <div class="legend-item">
+                <span class="badge-box badge-bono">✓</span>
+                <span><strong>بونو (+1)</strong></span>
+            </div>
+            <div class="legend-item">
+                <span class="badge-box badge-zero">✕</span>
+                <span><strong>زيرو (0)</strong></span>
+            </div>
+            <div class="legend-item">
+                <span class="badge-box badge-pending"></span>
+                <span>بانتظار الرمي</span>
+            </div>
+            <div class="legend-item" style="border-right: 1px solid var(--border-color); padding-right: 12px; margin-right: 4px;">
+                <span>⚠️ إنذار 1</span>
+            </div>
+            <div class="legend-item">
+                <span>⚠️⚠️ إنذار 2</span>
+            </div>
+            <div class="legend-item">
+                <span>🔺 استبعاد</span>
+            </div>
+        </div>
+
+        <div id="admin-actions-bar" style="display:none; gap:6px; flex-wrap:wrap;">
+            <button class="btn" style="background:#0284c7; color:white;" onclick="addShooter()">
+                <span>➕ إضافة رامٍ</span>
+            </button>
+            <button class="btn" style="background:#475569; color:white;" onclick="removeShooter()">
+                <span>➖ حذف آخر رامٍ</span>
+            </button>
+            <button class="btn" style="background:#059669; color:white;" onclick="openNamesModal()">
+                <span>✏️ تعديل الأسماء (<span id="shooters-count-badge">25</span>)</span>
+            </button>
+            <button class="btn btn-cloud" onclick="openCloudConfigModal()">
+                <span>☁️ إعداد السحابة المباشرة</span>
+            </button>
+            <button class="btn" style="background:#b91c1c; color:white;" onclick="confirmResetAll()">
+                <span>⚠️ تصفير الجولة بالكامل</span>
+            </button>
+        </div>
+    </div>
+
+    <div class="table-wrapper">
+        <div class="table-scroll">
+            <table id="scoreboard-table">
+                <thead>
+                    <tr>
+                        <th class="sticky-col">اسم الرامي (#)</th>
+                        <script>
+                            for(let i = 1; i <= 25; i++) {
+                                document.write(`<th class="th-target">${i}</th>`);
+                            }
+                        </script>
+                        <th class="sticky-total">المجموع</th>
+                    </tr>
+                </thead>
+                <tbody id="scores-tbody"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <div id="print-report-container">
+        <div class="report-header">
+            <h2>نادي الأبطال للرماية والصيد</h2>
+            <h3 style="margin-top:5px; color:#334155;">التقرير الرسمي لنتائج البطولة المفتوحة</h3>
+            <p id="report-date-str" style="margin-top:6px; font-size:0.9rem; color:#64748b;"></p>
+        </div>
+        <table class="report-table">
+            <thead>
+                <tr>
+                    <th style="width: 10%;">المركز</th>
+                    <th style="width: 10%;">الرقم (#)</th>
+                    <th style="width: 35%;">اسم الرامي</th>
+                    <th style="width: 15%;">النتيجة الرسمية</th>
+                    <th style="width: 15%;">الأطباق المرمية</th>
+                    <th style="width: 15%;">الملاحظات / الإنذارات</th>
+                </tr>
+            </thead>
+            <tbody id="report-table-body"></tbody>
+        </table>
+    </div>
+
+    <div class="modal-overlay" id="pin-modal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3>دخول مسجل النتيجة / الحكم</h3>
+                <button class="modal-close" onclick="closeModal('pin-modal')">✕</button>
+            </div>
+            <div class="input-group">
+                <label>أدخل كلمة سر الحكم:</label>
+                <input type="password" id="pin-input" class="input-text" placeholder="كلمة المرور...">
+            </div>
+            <div style="display:flex; justify-content:flex-end; gap:8px;">
+                <button class="btn" onclick="closeModal('pin-modal')">إلغاء</button>
+                <button class="btn btn-gold" onclick="verifyAdminPIN()">دخول</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="names-modal">
+        <div class="modal-card" style="max-width: 620px;">
+            <div class="modal-header">
+                <h3>تعديل أسماء الرماة</h3>
+                <button class="modal-close" onclick="closeModal('names-modal')">✕</button>
+            </div>
+            <div class="names-grid" id="names-inputs-container"></div>
+            <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:14px;">
+                <button class="btn" onclick="closeModal('names-modal')">إلغاء</button>
+                <button class="btn btn-gold" onclick="saveShootersNames()">حفظ الأسماء</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="share-modal">
+        <div class="modal-card" style="text-align:center;">
+            <div class="modal-header">
+                <h3>مسح الكود لمتابعة النتائج مباشرة</h3>
+                <button class="modal-close" onclick="closeModal('share-modal')">✕</button>
+            </div>
+            <div id="qrcode-box"></div>
+            <div class="input-group">
+                <input type="text" id="share-url-input" class="input-text" readonly style="text-align:center; direction:ltr;">
+            </div>
+            <button class="btn btn-gold" style="width:100%; justify-content:center;" onclick="copyShareLink()">
+                📋 نسخ الرابط المباشر
+            </button>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="cloud-modal">
+        <div class="modal-card" style="max-width:560px;">
+            <div class="modal-header">
+                <h3>ربط المزامنة السحابية (Firebase)</h3>
+                <button class="modal-close" onclick="closeModal('cloud-modal')">✕</button>
+            </div>
+            <div class="input-group">
+                <textarea id="firebase-config-input" class="input-text" rows="8" style="direction:ltr; font-family:monospace; font-size:0.75rem;"></textarea>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+                <button class="btn" style="background:#dc2626; color:white;" onclick="disconnectCloud()">إلغاء الربط</button>
+                <button class="btn btn-cloud" onclick="saveCloudConfig()">حفظ وتفعيل</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const ADMIN_PIN = "102030AAA";
+        const TARGETS_PER_ROUND = 25;
+
+        // إعدادات السحابة الخاصة بنادي الأبطال للرماية والصيد
+        const DEFAULT_FIREBASE_CONFIG = {
+            apiKey: "AIzaSyCGQjbdPK8vmb-u0MUkH7mjj6lf29rNX0s",
+            authDomain: "shooting-scorebord.firebaseapp.com",
+            databaseURL: "https://shooting-scorebord-default-rtdb.firebaseio.com",
+            projectId: "shooting-scorebord",
+            storageBucket: "shooting-scorebord.firebasestorage.app",
+            messagingSenderId: "903489152505",
+            appId: "1:903489152505:web:a66c925114bc7f1cb18928"
+        };
+
+        let isAdmin = false;
+        let dbRef = null;
+        let sortByScore = false;
+
+        function getBlankTournament(count = 25) {
+            const list = [];
+            for (let i = 1; i <= count; i++) {
+                list.push({
+                    id: i,
+                    name: `رامي ${i}`,
+                    penalty: 0,
+                    scores: Array(TARGETS_PER_ROUND).fill(-1)
+                });
+            }
+            return { shooters: list };
+        }
+
+        let tournamentData = getBlankTournament(25);
+
+        window.addEventListener('DOMContentLoaded', () => {
+            renderScoreboard();
+            startFirebaseConnection();
+            updateLiveClock();
+            setInterval(updateLiveClock, 30000);
+        });
+
+        function updateLiveClock() {
+            const now = new Date();
+            const dateStr = now.toLocaleDateString('ar-EG', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+            const timeStr = now.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
+            document.getElementById('live-time-stamp').textContent = `النتائج الرسمية المحدثة | ${dateStr} - ${timeStr}`;
+        }
+
+        function toggleSortMode() {
+            sortByScore = !sortByScore;
+            document.getElementById('sort-toggle-btn').innerHTML = sortByScore 
+                ? '<span>🏆 الترتيب: حسب النتيجة (الأعلى)</span>' 
+                : '<span>📊 الترتيب: حسب الرقم (#)</span>';
+            renderScoreboard();
+        }
+
+        function addShooter() {
+            if (!isAdmin) return;
+            const newId = tournamentData.shooters.length + 1;
+            tournamentData.shooters.push({
+                id: newId,
+                name: `رامي ${newId}`,
+                penalty: 0,
+                scores: Array(TARGETS_PER_ROUND).fill(-1)
+            });
+            renderScoreboard();
+            saveData();
+        }
+
+        function removeShooter() {
+            if (!isAdmin) return;
+            if (tournamentData.shooters.length <= 1) {
+                alert('لا يمكن حذف جميع الرماة!');
+                return;
+            }
+            if (confirm(`هل أنت متأكد من حذف الرامي الأخير (#${tournamentData.shooters.length})؟`)) {
+                tournamentData.shooters.pop();
+                renderScoreboard();
+                saveData();
+            }
+        }
+
+        function renderScoreboard() {
+            const tbody = document.getElementById('scores-tbody');
+            tbody.innerHTML = '';
+
+            const badge = document.getElementById('shooters-count-badge');
+            if (badge) badge.textContent = tournamentData.shooters.length;
+
+            let displayList = tournamentData.shooters.map((shooter, originalIndex) => {
+                const bonoCount = shooter.scores.filter(s => s === 1).length;
+                const shotsFired = shooter.scores.filter(s => s === 1 || s === 0).length;
+                return { ...shooter, originalIndex, bonoCount, shotsFired };
+            });
+
+            if (sortByScore) {
+                displayList.sort((a, b) => {
+                    if (b.bonoCount !== a.bonoCount) return b.bonoCount - a.bonoCount;
+                    return a.id - b.id;
+                });
+            }
+
+            displayList.forEach((shooter) => {
+                const origIdx = shooter.originalIndex;
+                const nameDisplay = (shooter.name && shooter.name.trim() !== "") ? shooter.name : `رامي ${shooter.id}`;
+
+                let penaltySymbol = '';
+                let isDisqualified = false;
+                const penaltyVal = shooter.penalty || 0;
+                if (penaltyVal === 1) penaltySymbol = '⚠️';
+                else if (penaltyVal === 2) penaltySymbol = '⚠️⚠️';
+                else if (penaltyVal === 3) { penaltySymbol = '🔺'; isDisqualified = true; }
+
+                const tr = document.createElement('tr');
+                let rowHtml = `
+                    <td class="sticky-col">
+                        <div class="shooter-meta">
+                            <div class="shooter-name-wrapper">
+                                <span class="rank-number">${shooter.id}</span>
+                                <span class="shooter-name ${isDisqualified ? 'disqualified' : ''}" title="${nameDisplay}">${nameDisplay}</span>
+                                ${penaltySymbol ? `<span class="penalty-badge" title="عقوبة">${penaltySymbol}</span>` : ''}
+                            </div>
+                            <button class="penalty-btn" onclick="cyclePenalty(${origIdx})" title="تغيير العقوبة">⚖️</button>
+                        </div>
+                    </td>
+                `;
+
+                for (let t = 0; t < TARGETS_PER_ROUND; t++) {
+                    const score = shooter.scores[t];
+                    let stateClass = '';
+                    let charText = '';
+
+                    if (score === 1) {
+                        stateClass = 'bono';
+                        charText = '✓';
+                    } else if (score === 0) {
+                        stateClass = 'zero';
+                        charText = '✕';
+                    }
+
+                    rowHtml += `
+                        <td>
+                            <div class="score-cell ${stateClass}" onclick="handleCellClick(${origIdx}, ${t})">
+                                ${charText}
+                            </div>
+                        </td>
+                    `;
+                }
+
+                rowHtml += `
+                    <td class="sticky-total">
+                        <div class="total-score">${shooter.bonoCount}</div>
+                        <div class="shots-count">${shooter.shotsFired}/${TARGETS_PER_ROUND}</div>
+                    </td>
+                `;
+
+                tr.innerHTML = rowHtml;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function cyclePenalty(shooterIndex) {
+            if (!isAdmin) return;
+            let current = tournamentData.shooters[shooterIndex].penalty || 0;
+            current = (current + 1) % 4;
+            tournamentData.shooters[shooterIndex].penalty = current;
+            renderScoreboard();
+            saveData();
+        }
+
+        function handleCellClick(shooterIndex, targetIndex) {
+            if (!isAdmin) return;
+            const current = tournamentData.shooters[shooterIndex].scores[targetIndex];
+            let next = -1;
+
+            if (current === -1 || current === undefined || current === null) next = 1;
+            else if (current === 1) next = 0;
+            else next = -1;
+
+            tournamentData.shooters[shooterIndex].scores[targetIndex] = next;
+            renderScoreboard();
+            saveData();
+        }
+
+        function toggleAdminPrompt() {
+            if (isAdmin) {
+                isAdmin = false;
+                document.body.classList.remove('admin-mode');
+                document.body.classList.add('viewer-mode');
+                document.getElementById('auth-btn').innerHTML = '<span>🔒 لوحة الحكم</span>';
+                document.getElementById('admin-actions-bar').style.display = 'none';
+                renderScoreboard();
+            } else {
+                openPinModal();
+            }
+        }
+
+        function openPinModal() {
+            document.getElementById('pin-input').value = '';
+            document.getElementById('pin-modal').classList.add('active');
+            document.getElementById('pin-input').focus();
+        }
+
+        function verifyAdminPIN() {
+            if (document.getElementById('pin-input').value === ADMIN_PIN) {
+                isAdmin = true;
+                document.body.classList.remove('viewer-mode');
+                document.body.classList.add('admin-mode');
+                document.getElementById('auth-btn').innerHTML = '<span>🔓 خروج الإدارة</span>';
+                document.getElementById('admin-actions-bar').style.display = 'flex';
+                closeModal('pin-modal');
+                renderScoreboard();
+            } else {
+                alert('كلمة المرور غير صحيحة!');
+            }
+        }
+
+        function openNamesModal() {
+            const container = document.getElementById('names-inputs-container');
+            container.innerHTML = '';
+            tournamentData.shooters.forEach((shooter, idx) => {
+                const div = document.createElement('div');
+                const val = (shooter.name && !shooter.name.startsWith("رامي ")) ? shooter.name : "";
+                div.innerHTML = `
+                    <label style="font-size:0.72rem; color:#94a3b8;">الرامي ${shooter.id}:</label>
+                    <input type="text" id="name-input-${idx}" class="input-text" placeholder="رامي ${shooter.id}" value="${val}" style="padding:6px 10px;">
+                `;
+                container.appendChild(div);
+            });
+            document.getElementById('names-modal').classList.add('active');
+        }
+
+        function saveShootersNames() {
+            tournamentData.shooters.forEach((shooter, idx) => {
+                const input = document.getElementById(`name-input-${idx}`);
+                if (input) {
+                    const val = input.value.trim();
+                    shooter.name = val !== "" ? val : `رامي ${shooter.id}`;
+                }
+            });
+            renderScoreboard();
+            saveData();
+            closeModal('names-modal');
+        }
+
+        function confirmResetAll() {
+            if (confirm("هل أنت متأكد من تصفير الجولة بالكامل لنادي الأبطال؟")) {
+                const count = tournamentData.shooters.length;
+                tournamentData = getBlankTournament(count);
+                renderScoreboard();
+                saveData();
+            }
+        }
+
+        function generateOfficialReport() {
+            const now = new Date();
+            const dateStr = now.toLocaleDateString('ar-EG', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+            const timeStr = now.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
+            document.getElementById('report-date-str').textContent = `تاريخ الإصدار: ${dateStr} - التوقيت: ${timeStr} | إجمالي الرماة: ${tournamentData.shooters.length}`;
+
+            const sorted = [...tournamentData.shooters].map(s => {
+                const bono = s.scores.filter(x => x === 1).length;
+                const fired = s.scores.filter(x => x === 1 || x === 0).length;
+                return { ...s, bono, fired };
+            }).sort((a, b) => b.bono - a.bono);
+
+            const reportTbody = document.getElementById('report-table-body');
+            reportTbody.innerHTML = '';
+
+            sorted.forEach((s, idx) => {
+                let rankClass = '';
+                if (idx === 0) rankClass = 'rank-podium-1';
+                else if (idx === 1) rankClass = 'rank-podium-2';
+                else if (idx === 2) rankClass = 'rank-podium-3';
+
+                let penaltyNotes = 'لا يوجد';
+                if (s.penalty === 1) penaltyNotes = '⚠️ إنذار أول';
+                else if (s.penalty === 2) penaltyNotes = '⚠️⚠️ إنذار ثانٍ';
+                else if (s.penalty === 3) penaltyNotes = '🔺 استبعاد (مفصول)';
+
+                const tr = document.createElement('tr');
+                if (rankClass) tr.className = rankClass;
+                tr.innerHTML = `
+                    <td style="font-weight:bold;">${idx + 1}</td>
+                    <td>#${s.id}</td>
+                    <td style="font-weight:bold; text-align:right;">${s.name}</td>
+                    <td style="font-size:1.1rem; font-weight:900;">${s.bono} / ${TARGETS_PER_ROUND}</td>
+                    <td>${s.fired} من أصل ${TARGETS_PER_ROUND}</td>
+                    <td>${penaltyNotes}</td>
+                `;
+                reportTbody.appendChild(tr);
+            });
+
+            window.print();
+        }
+
+        function openShareModal() {
+            const currentUrl = window.location.href;
+            document.getElementById('share-url-input').value = currentUrl;
+            const qrBox = document.getElementById('qrcode-box');
+            qrBox.innerHTML = '';
+            new QRCode(qrBox, { text: currentUrl, width: 190, height: 190 });
+            document.getElementById('share-modal').classList.add('active');
+        }
+
+        function copyShareLink() {
+            const input = document.getElementById('share-url-input');
+            input.select();
+            navigator.clipboard.writeText(input.value).then(() => alert('تم نسخ الرابط!'));
+        }
+
+        function openCloudConfigModal() {
+            const saved = localStorage.getItem('champions_fb_config') || JSON.stringify(DEFAULT_FIREBASE_CONFIG, null, 2);
+            document.getElementById('firebase-config-input').value = saved;
+            document.getElementById('cloud-modal').classList.add('active');
+        }
+
+        function saveCloudConfig() {
+            try {
+                const raw = document.getElementById('firebase-config-input').value.trim();
+                const parsed = JSON.parse(raw);
+                localStorage.setItem('champions_fb_config', JSON.stringify(parsed));
+                location.reload();
+            } catch(e) {
+                alert('صيغة الكود غير صحيحة');
+            }
+        }
+
+        function disconnectCloud() {
+            localStorage.removeItem('champions_fb_config');
+            location.reload();
+        }
+
+        function closeModal(id) { document.getElementById(id).classList.remove('active'); }
+
+        function startFirebaseConnection() {
+            try {
+                const activeConfig = localStorage.getItem('champions_fb_config') 
+                    ? JSON.parse(localStorage.getItem('champions_fb_config')) 
+                    : DEFAULT_FIREBASE_CONFIG;
+
+                if (!firebase.apps.length) firebase.initializeApp(activeConfig);
+                
+                // مسار مخصص لنادي الأبطال لضمان عدم تداخل البيانات
+                dbRef = firebase.database().ref('champions_club_tournament');
+
+                dbRef.on('value', (snapshot) => {
+                    const val = snapshot.val();
+                    if (val && val.shooters) {
+                        const loadedShooters = [];
+                        const keys = Object.keys(val.shooters);
+                        keys.forEach((key, idx) => {
+                            const incoming = val.shooters[key];
+                            const safeScores = [];
+                            for (let t = 0; t < TARGETS_PER_ROUND; t++) {
+                                const sc = (incoming.scores && incoming.scores[t] !== undefined) ? incoming.scores[t] : -1;
+                                safeScores.push(sc);
+                            }
+                            loadedShooters.push({
+                                id: incoming.id || (idx + 1),
+                                name: incoming.name || `رامي ${idx + 1}`,
+                                penalty: incoming.penalty || 0,
+                                scores: safeScores
+                            });
+                        });
+                        tournamentData.shooters = loadedShooters;
+                        renderScoreboard();
+                        updateCloudStatusUI(true);
+                    } else if (isAdmin) {
+                        saveData();
+                    }
+                }, (error) => {
+                    console.error("Firebase Error:", error);
+                    updateCloudStatusUI(false);
+                });
+            } catch(e) {
+                console.error(e);
+                updateCloudStatusUI(false);
+            }
+        }
+
+        function updateCloudStatusUI(isConnected) {
+            const dot = document.getElementById('cloud-status-dot');
+            const txt = document.getElementById('cloud-status-text');
+            if (isConnected) {
+                dot.classList.add('connected');
+                txt.textContent = 'متصل بالسحابة (نادي الأبطال)';
+            } else {
+                dot.classList.remove('connected');
+                txt.textContent = 'غير متصل بالسحابة';
+            }
+        }
+
+        function saveData() {
+            if (dbRef && isAdmin) {
+                const safePayload = { shooters: {} };
+                tournamentData.shooters.forEach((s, idx) => {
+                    safePayload.shooters[idx] = {
+                        id: s.id,
+                        name: s.name || `رامي ${s.id}`,
+                        penalty: s.penalty || 0,
+                        scores: s.scores.map(sc => (sc === 1 || sc === 0) ? sc : -1)
+                    };
+                });
+                dbRef.set(safePayload);
+            }
+        }
+    </script>
+</body>
+</html>
