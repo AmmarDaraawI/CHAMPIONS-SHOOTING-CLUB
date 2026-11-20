@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نادي الأبطال للرماية والصيد | شاشة العرض المباشر</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Tahoma, Arial, sans-serif;
+        }
+
+        body {
+            background-color: #0b0f17;
+            color: #f8fafc;
+            padding: 10px;
+        }
+
+        .header {
+            background-color: #131b2a;
+            border: 2px solid #233148;
+            border-radius: 10px;
+            padding: 12px 18px;
+            margin-bottom: 10px;
+            overflow: hidden;
+        }
+
+        .header-right {
+            float: right;
+        }
+
+        .header-left {
+            float: left;
+            padding-top: 4px;
+        }
+
+        .title {
+            font-size: 22px;
+            font-weight: bold;
+            color: #ffffff;
+        }
+
+        .live-tag {
+            background-color: #ef4444;
+            color: #ffffff;
+            font-size: 13px;
+            padding: 2px 8px;
+            border-radius: 6px;
+            margin-right: 8px;
+            vertical-align: middle;
+        }
+
+        .subtitle {
+            font-size: 13px;
+            color: #94a3b8;
+            margin-top: 4px;
+        }
+
+        .status-box {
+            display: inline-block;
+            background-color: #1e293b;
+            border: 1px solid #334155;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 13px;
+            color: #f8fafc;
+            margin-left: 8px;
+        }
+
+        .dot {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: #94a3b8;
+            margin-left: 6px;
+        }
+
+        .dot-ok {
+            background-color: #10b981;
+        }
+
+        .dot-err {
+            background-color: #ef4444;
+        }
+
+        .btn-sort {
+            background-color: #f59e0b;
+            color: #0b0f17;
+            border: none;
+            padding: 7px 14px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .legend {
+            background-color: #131b2a;
+            border: 1px solid #233148;
+            border-radius: 8px;
+            padding: 7px 14px;
+            margin-bottom: 10px;
+            font-size: 13px;
+            color: #cbd5e1;
+        }
+
+        .legend span {
+            margin-left: 16px;
+        }
+
+        .box-b {
+            display: inline-block;
+            background-color: #10b981;
+            color: #fff;
+            width: 18px;
+            height: 18px;
+            text-align: center;
+            line-height: 18px;
+            border-radius: 3px;
+            font-weight: bold;
+            margin-left: 4px;
+        }
+
+        .box-z {
+            display: inline-block;
+            background-color: #ef4444;
+            color: #fff;
+            width: 18px;
+            height: 18px;
+            text-align: center;
+            line-height: 18px;
+            border-radius: 3px;
+            font-weight: bold;
+            margin-left: 4px;
+        }
+
+        .table-container {
+            width: 100%;
+            overflow-x: auto;
+            background-color: #131b2a;
+            border: 2px solid #233148;
+            border-radius: 10px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: center;
+        }
+
+        th {
+            background-color: #1e293b;
+            color: #cbd5e1;
+            padding: 8px 3px;
+            font-size: 13px;
+            border-bottom: 2px solid #334155;
+            border-left: 1px solid #233148;
+        }
+
+        td {
+            padding: 5px 2px;
+            border-bottom: 1px solid #233148;
+            border-left: 1px solid #1e293b;
+            vertical-align: middle;
+        }
+
+        tr:nth-child(even) {
+            background-color: #162032;
+        }
+
+        .col-name {
+            text-align: right;
+            padding: 6px 10px;
+            min-width: 180px;
+            background-color: #192438;
+            border-left: 2px solid #334155;
+            white-space: nowrap;
+        }
+
+        .shooter-id {
+            display: inline-block;
+            background-color: #0b0f17;
+            color: #f59e0b;
+            font-weight: bold;
+            font-size: 13px;
+            padding: 2px 6px;
+            border-radius: 4px;
+            margin-left: 6px;
+        }
+
+        .shooter-title {
+            font-size: 15px;
+            font-weight: bold;
+            color: #ffffff;
+        }
+
+        .disqualified {
+            text-decoration: line-through;
+            color: #ef4444;
+        }
+
+        .cell-box {
+            width: 24px;
+            height: 24px;
+            line-height: 24px;
+            margin: 0 auto;
+            border-radius: 4px;
+            background-color: #1e293b;
+            font-weight: bold;
+            font-size: 14px;
+            color: #ffffff;
+        }
+
+        .cell-bono {
+            background-color: #10b981;
+        }
+
+        .cell-zero {
+            background-color: #ef4444;
+        }
+
+        .col-total {
+            min-width: 70px;
+            background-color: #192438;
+            border-right: 2px solid #334155;
+        }
+
+        .total-num {
+            font-size: 18px;
+            font-weight: bold;
+            color: #f59e0b;
+        }
+
+        .shots-sub {
+            font-size: 11px;
+            color: #94a3b8;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <div class="header-right">
+            <div class="title">نادي الأبطال للرماية والصيد <span class="live-tag">بث مباشر</span></div>
+            <div class="subtitle" id="clock-text">لوحة النتائج الرسمية - بطولة 25 طبق</div>
+        </div>
+        <div class="header-left">
+            <div class="status-box">
+                <span class="dot" id="status-dot"></span>
+                <span id="status-text">جاري جلب النتائج...</span>
+            </div>
+            <button class="btn-sort" id="sort-btn" onclick="toggleSort()">الترتيب: حسب الرقم (#)</button>
+        </div>
+    </div>
+
+    <div class="legend">
+        <span><b class="box-b">✓</b> بونو (+1)</span>
+        <span><b class="box-z">✕</b> زيرو (0)</span>
+        <span>⚠️ إنذار 1</span>
+        <span>⚠️⚠️ إنذار 2</span>
+        <span>🔺 استبعاد</span>
+    </div>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr id="table-head-row">
+                    <th class="col-name">اسم الرامي (#)</th>
+                </tr>
+            </thead>
+            <tbody id="scores-body">
+                <tr>
+                    <td colspan="27" style="padding: 30px; font-size: 16px; color: #94a3b8;">
+                        جاري تحميل بيانات الرماة من السحابة...
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        var DB_URL = "https://shooting-scorebord-default-rtdb.firebaseio.com/champions_club_tournament.json";
+        var TARGETS = 25;
+        var sortByScore = false;
+        var currentShooters = [];
+
+        // بناء عناوين الأعمدة الـ 25
+        function initHeader() {
+            var tr = document.getElementById("table-head-row");
+            var html = '<th class="col-name">اسم الرامي (#)</th>';
+            for (var i = 1; i <= TARGETS; i++) {
+                html += '<th>' + i + '</th>';
+            }
+            html += '<th class="col-total">المجموع</th>';
+            tr.innerHTML = html;
+        }
+
+        function toggleSort() {
+            sortByScore = !sortByScore;
+            var btn = document.getElementById("sort-btn");
+            if (sortByScore) {
+                btn.innerHTML = "الترتيب: حسب الأعلى نتيجة";
+            } else {
+                btn.innerHTML = "الترتيب: حسب الرقم (#)";
+            }
+            renderTable();
+        }
+
+        function updateClock() {
+            var now = new Date();
+            var h = now.getHours();
+            var m = now.getMinutes();
+            var s = now.getSeconds();
+            if (h < 10) h = "0" + h;
+            if (m < 10) m = "0" + m;
+            if (s < 10) s = "0" + s;
+            document.getElementById("clock-text").innerHTML = "لوحة النتائج المباشرة (25 طبق) | آخر تحديث: " + h + ":" + m + ":" + s;
+        }
+
+        function setStatus(ok, msg) {
+            var dot = document.getElementById("status-dot");
+            var txt = document.getElementById("status-text");
+            dot.className = ok ? "dot dot-ok" : "dot dot-err";
+            txt.innerHTML = msg;
+        }
+
+        function fetchScores() {
+            var xhr = new XMLHttpRequest();
+            // إضافة رقم عشوائي لمنع الكاش في المتصفحات القديمة
+            var urlWithNoCache = DB_URL + "?t=" + new Date().getTime();
+            xhr.open("GET", urlWithNoCache, true);
+            xhr.timeout = 5000;
+
+            xhr.onreadystatechange = function() {
+                if (xhr.readyState === 4) {
+                    if (xhr.status === 200) {
+                        try {
+                            var data = JSON.parse(xhr.responseText);
+                            if (data && data.shooters) {
+                                parseShooters(data.shooters);
+                                renderTable();
+                                updateClock();
+                                setStatus(true, "متصل ومحدث لحظياً");
+                            } else {
+                                setStatus(true, "بانتظار بدء الجولة...");
+                            }
+                        } catch (e) {
+                            setStatus(false, "خطأ في قراءة البيانات");
+                        }
+                    } else {
+                        setStatus(false, "إعادة محاولة الاتصال...");
+                    }
+                }
+            };
+
+            xhr.onerror = function() {
+                setStatus(false, "تعذر الاتصال بالإنترنت");
+            };
+
+            xhr.send();
+        }
+
+        function parseShooters(rawShooters) {
+            var list = [];
+            var keys = Object.keys(rawShooters);
+            for (var i = 0; i < keys.length; i++) {
+                var item = rawShooters[keys[i]];
+                if (!item) continue;
+
+                var scoresArr = [];
+                var bono = 0;
+                var fired = 0;
+
+                for (var t = 0; t < TARGETS; t++) {
+                    var val = (item.scores && item.scores[t] !== undefined) ? item.scores[t] : -1;
+                    scoresArr.push(val);
+                    if (val === 1) {
+                        bono++;
+                        fired++;
+                    } else if (val === 0) {
+                        fired++;
+                    }
+                }
+
+                list.push({
+                    id: item.id || (i + 1),
+                    name: item.name || ("رامي " + (i + 1)),
+                    penalty: item.penalty || 0,
+                    scores: scoresArr,
+                    bono: bono,
+                    fired: fired
+                });
+            }
+            currentShooters = list;
+        }
+
+        function renderTable() {
+            var tbody = document.getElementById("scores-body");
+            if (!currentShooters || currentShooters.length === 0) return;
+
+            var list = currentShooters.slice(0);
+            if (sortByScore) {
+                list.sort(function(a, b) {
+                    if (b.bono !== a.bono) return b.bono - a.bono;
+                    return a.id - b.id;
+                });
+            } else {
+                list.sort(function(a, b) {
+                    return a.id - b.id;
+                });
+            }
+
+            var html = "";
+            for (var i = 0; i < list.length; i++) {
+                var s = list[i];
+                var penHtml = "";
+                var nameClass = "shooter-title";
+
+                if (s.penalty === 1) {
+                    penHtml = " ⚠️";
+                } else if (s.penalty === 2) {
+                    penHtml = " ⚠️⚠️";
+                } else if (s.penalty === 3) {
+                    penHtml = " 🔺";
+                    nameClass = "shooter-title disqualified";
+                }
+
+                html += '<tr>';
+                html += '<td class="col-name">';
+                html += '<span class="shooter-id">' + s.id + '</span>';
+                html += '<span class="' + nameClass + '">' + s.name + '</span>' + penHtml;
+                html += '</td>';
+
+                for (var t = 0; t < TARGETS; t++) {
+                    var sc = s.scores[t];
+                    var cls = "cell-box";
+                    var txt = "";
+                    if (sc === 1) {
+                        cls += " cell-bono";
+                        txt = "✓";
+                    } else if (sc === 0) {
+                        cls += " cell-zero";
+                        txt = "✕";
+                    }
+                    html += '<td><div class="' + cls + '">' + txt + '</div></td>';
+                }
+
+                html += '<td class="col-total">';
+                html += '<div class="total-num">' + s.bono + '</div>';
+                html += '<div class="shots-sub">' + s.fired + '/' + TARGETS + '</div>';
+                html += '</td>';
+                html += '</tr>';
+            }
+
+            tbody.innerHTML = html;
+        }
+
+        initHeader();
+        fetchScores();
+        setInterval(fetchScores, 2000);
+    </script>
+</body>
+</html>
