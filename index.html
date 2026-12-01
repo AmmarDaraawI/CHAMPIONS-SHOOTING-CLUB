@@ -226,6 +226,143 @@
             border: 1px dashed #334155;
         }
 
+        /* بطاقة مواجهة الباراج (Shoot-Off) */
+        .barrage-arena {
+            background: linear-gradient(135deg, #1c1917 0%, #292524 100%);
+            border: 2px solid #f59e0b;
+            border-radius: 14px;
+            padding: 14px 18px;
+            margin-bottom: 14px;
+            box-shadow: 0 0 24px rgba(245, 158, 11, 0.25);
+            display: none;
+        }
+
+        .barrage-arena.active {
+            display: block;
+        }
+
+        .barrage-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            padding-bottom: 10px;
+            margin-bottom: 12px;
+            border-bottom: 1px solid rgba(245, 158, 11, 0.3);
+        }
+
+        .barrage-title {
+            font-size: 1.05rem;
+            font-weight: 900;
+            color: #fbbf24;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .barrage-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 10px;
+        }
+
+        .barrage-card {
+            background: #131b2a;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .barrage-card.is-winner {
+            border: 2px solid #10b981;
+            background: linear-gradient(135deg, #064e3b 0%, #131b2a 100%);
+        }
+
+        .barrage-card.is-out {
+            border-color: #ef4444;
+            opacity: 0.7;
+        }
+
+        .barrage-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .barrage-shooter-info {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 800;
+            font-size: 0.95rem;
+        }
+
+        .barrage-score-pill {
+            background: #0b0f17;
+            border: 1px solid #f59e0b;
+            color: #fbbf24;
+            font-size: 1rem;
+            font-weight: 900;
+            padding: 3px 10px;
+            border-radius: 8px;
+        }
+
+        .barrage-shots-strip {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            min-height: 26px;
+            align-items: center;
+        }
+
+        .b-shot {
+            width: 24px;
+            height: 24px;
+            border-radius: 5px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: 900;
+            color: white;
+        }
+
+        .b-shot.hit { background: #10b981; }
+        .b-shot.miss { background: #ef4444; }
+
+        .barrage-admin-controls {
+            display: none;
+            gap: 6px;
+            flex-wrap: wrap;
+            padding-top: 6px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        body.admin-mode .barrage-admin-controls {
+            display: flex;
+        }
+
+        .barrage-badge-inline {
+            background: rgba(245, 158, 11, 0.18);
+            border: 1px solid #f59e0b;
+            color: #fbbf24;
+            font-size: 0.68rem;
+            font-weight: 800;
+            padding: 1px 6px;
+            border-radius: 5px;
+            flex-shrink: 0;
+        }
+
+        .barrage-badge-inline.winner {
+            background: rgba(16, 185, 129, 0.2);
+            border-color: #10b981;
+            color: #34d399;
+        }
+
         .table-wrapper {
             background-color: var(--bg-card);
             border: 1px solid var(--border-color);
@@ -263,8 +400,8 @@
             right: 0;
             z-index: 10;
             background-color: #162032;
-            min-width: 200px;
-            max-width: 200px;
+            min-width: 225px;
+            max-width: 225px;
             text-align: right;
             padding: 8px 10px;
             border-left: 2px solid #334155;
@@ -340,7 +477,7 @@
             font-size: 0.85rem;
             display: inline-flex;
             align-items: center;
-            margin-right: 4px;
+            margin-right: 2px;
             letter-spacing: -2px;
             flex-shrink: 0;
             user-select: none;
@@ -534,6 +671,24 @@
             overflow-y: auto;
         }
 
+        .barrage-select-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #0b0f17;
+            border: 1px solid var(--border-color);
+            padding: 8px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.85rem;
+        }
+
+        .barrage-select-item input {
+            width: 18px;
+            height: 18px;
+            accent-color: #f59e0b;
+        }
+
         .ref-edit-row {
             display: flex;
             gap: 6px;
@@ -670,6 +825,13 @@
             .rank-podium-1 td { background-color: #fef3c7 !important; font-weight: 800; }
             .rank-podium-2 td { background-color: #f1f5f9 !important; font-weight: 800; }
             .rank-podium-3 td { background-color: #ffedd5 !important; font-weight: 800; }
+            .report-barrage-note {
+                display: block;
+                font-size: 0.74rem;
+                color: #b45309;
+                font-weight: 800;
+                margin-top: 2px;
+            }
             .report-footer-box {
                 border-top: 2px solid #e2e8f0;
                 padding-top: 14px;
@@ -781,6 +943,9 @@
         </div>
 
         <div id="admin-actions-bar" style="display:none; gap:6px; flex-wrap:wrap;">
+            <button class="btn btn-gold" onclick="openBarrageModal()">
+                <span>⚔️ الباراج (Shoot-Off)</span>
+            </button>
             <button class="btn" style="background:#0284c7; color:white;" onclick="addShooter()">
                 <span>➕ رامٍ</span>
             </button>
@@ -806,6 +971,20 @@
                 <span>⚠️ تصفير</span>
             </button>
         </div>
+    </div>
+
+    <!-- بطاقة مواجهة الباراج المباشرة (تظهر عند تفعيل الباراج) -->
+    <div class="barrage-arena" id="barrage-arena">
+        <div class="barrage-header">
+            <div class="barrage-title">
+                <span>⚔️ جولة كسر التعادل (الباراج - Shoot-Off)</span>
+            </div>
+            <div id="barrage-global-admin" style="display:none; gap:6px;">
+                <button class="btn" style="background:#334155;" onclick="openBarrageModal()">✏️ تعديل المتنافسين</button>
+                <button class="btn" style="background:#b91c1c; color:white;" onclick="clearBarrage()">🗑️ إنهاء وإخفاء الباراج</button>
+            </div>
+        </div>
+        <div class="barrage-grid" id="barrage-cards-grid"></div>
     </div>
 
     <div class="table-wrapper">
@@ -851,10 +1030,10 @@
                     <th style="width: 11%;">المركز</th>
                     <th style="width: 9%;">الرقم (#)</th>
                     <th style="width: 31%;">اسم الرامي</th>
-                    <th style="width: 14%;">النتيجة (بونو)</th>
-                    <th style="width: 11%;">الدقة %</th>
+                    <th style="width: 16%;">النتيجة الرسمية</th>
+                    <th style="width: 10%;">الدقة %</th>
                     <th style="width: 10%;">المرمي</th>
-                    <th style="width: 14%;">الحالة / الإنذارات</th>
+                    <th style="width: 13%;">الحالة / الإنذارات</th>
                 </tr>
             </thead>
             <tbody id="report-table-body"></tbody>
@@ -887,6 +1066,24 @@
             <div style="display:flex; justify-content:flex-end; gap:8px;">
                 <button class="btn" onclick="closeModal('pin-modal')">إلغاء</button>
                 <button class="btn btn-gold" onclick="verifyAdminPIN()">دخول</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة اختيار المتعادلين للباراج -->
+    <div class="modal-overlay" id="barrage-modal">
+        <div class="modal-card" style="max-width: 560px;">
+            <div class="modal-header">
+                <h3>⚔️ إعداد جولة الباراج (Shoot-Off)</h3>
+                <button class="modal-close" onclick="closeModal('barrage-modal')">✕</button>
+            </div>
+            <p style="font-size:0.8rem; color:#94a3b8; margin-bottom:10px;">
+                حدد الرماة المتعادلين الذين سيدخلون جولة كسر التعادل (مرتبين حسب الأعلى نتيجة):
+            </p>
+            <div class="names-grid" id="barrage-shooters-selector"></div>
+            <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:14px;">
+                <button class="btn" onclick="closeModal('barrage-modal')">إلغاء</button>
+                <button class="btn btn-gold" onclick="startBarrageRound()">⚔️ بدء جولة الباراج</button>
             </div>
         </div>
     </div>
@@ -989,7 +1186,8 @@
             return {
                 targetsCount: targets,
                 shooters: list,
-                referees: refs
+                referees: refs,
+                barrage: { active: false, entries: [] }
             };
         }
 
@@ -997,6 +1195,7 @@
 
         window.addEventListener('DOMContentLoaded', () => {
             renderTableHeaders();
+            renderBarrageArena();
             renderScoreboard();
             renderRefereesSection();
             startFirebaseConnection();
@@ -1087,11 +1286,185 @@
                 return;
             }
             if (confirm(`هل أنت متأكد من حذف الرامي الأخير (#${tournamentData.shooters.length})؟`)) {
+                const removedId = tournamentData.shooters[tournamentData.shooters.length - 1].id;
                 tournamentData.shooters.pop();
+                if (tournamentData.barrage && tournamentData.barrage.entries) {
+                    tournamentData.barrage.entries = tournamentData.barrage.entries.filter(e => e.shooterId !== removedId);
+                }
+                renderBarrageArena();
                 renderScoreboard();
                 saveData();
             }
         }
+
+        /* ================= نظام الباراج (Shoot-Off) ================= */
+        function getBarrageEntry(shooterId) {
+            if (!tournamentData.barrage || !tournamentData.barrage.active || !tournamentData.barrage.entries) return null;
+            return tournamentData.barrage.entries.find(e => e.shooterId === shooterId) || null;
+        }
+
+        function openBarrageModal() {
+            const container = document.getElementById('barrage-shooters-selector');
+            container.innerHTML = '';
+
+            const existingIds = (tournamentData.barrage && tournamentData.barrage.entries)
+                ? tournamentData.barrage.entries.map(e => e.shooterId)
+                : [];
+
+            const sortedForPick = [...tournamentData.shooters].map(s => {
+                const bono = s.scores.slice(0, targetsPerRound).filter(x => x === 1).length;
+                return { ...s, bono };
+            }).sort((a, b) => b.bono - a.bono || a.id - b.id);
+
+            sortedForPick.forEach(s => {
+                const isChecked = existingIds.includes(s.id) ? 'checked' : '';
+                const label = document.createElement('label');
+                label.className = 'barrage-select-item';
+                label.innerHTML = `
+                    <span><strong>#${s.id}</strong> ${s.name} <span style="color:#f59e0b;">(${s.bono})</span></span>
+                    <input type="checkbox" class="barrage-chk" value="${s.id}" ${isChecked}>
+                `;
+                container.appendChild(label);
+            });
+
+            document.getElementById('barrage-modal').classList.add('active');
+        }
+
+        function startBarrageRound() {
+            const checked = Array.from(document.querySelectorAll('.barrage-chk:checked')).map(el => Number(el.value));
+            if (checked.length < 2) {
+                alert('يرجى اختيار راميين اثنين على الأقل لبدء جولة الباراج!');
+                return;
+            }
+
+            const oldEntries = (tournamentData.barrage && tournamentData.barrage.entries) ? tournamentData.barrage.entries : [];
+            const newEntries = checked.map(id => {
+                const existing = oldEntries.find(e => e.shooterId === id);
+                if (existing) return existing;
+                return {
+                    shooterId: id,
+                    shots: [],
+                    isWinner: false
+                };
+            });
+
+            tournamentData.barrage = {
+                active: true,
+                entries: newEntries
+            };
+
+            closeModal('barrage-modal');
+            renderBarrageArena();
+            renderScoreboard();
+            saveData();
+        }
+
+        function recordBarrageShot(shooterId, val) {
+            if (!isAdmin || !tournamentData.barrage) return;
+            const entry = tournamentData.barrage.entries.find(e => e.shooterId === shooterId);
+            if (!entry) return;
+            if (!entry.shots) entry.shots = [];
+            entry.shots.push(val);
+            renderBarrageArena();
+            renderScoreboard();
+            saveData();
+        }
+
+        function undoBarrageShot(shooterId) {
+            if (!isAdmin || !tournamentData.barrage) return;
+            const entry = tournamentData.barrage.entries.find(e => e.shooterId === shooterId);
+            if (!entry || !entry.shots || entry.shots.length === 0) return;
+            entry.shots.pop();
+            renderBarrageArena();
+            renderScoreboard();
+            saveData();
+        }
+
+        function toggleBarrageWinner(shooterId) {
+            if (!isAdmin || !tournamentData.barrage) return;
+            tournamentData.barrage.entries.forEach(e => {
+                if (e.shooterId === shooterId) {
+                    e.isWinner = !e.isWinner;
+                } else {
+                    e.isWinner = false;
+                }
+            });
+            renderBarrageArena();
+            renderScoreboard();
+            saveData();
+        }
+
+        function clearBarrage() {
+            if (!isAdmin) return;
+            if (confirm('هل تريد إنهاء وإزالة بطاقة الباراج ونتائجها؟')) {
+                tournamentData.barrage = { active: false, entries: [] };
+                renderBarrageArena();
+                renderScoreboard();
+                saveData();
+            }
+        }
+
+        function renderBarrageArena() {
+            const arena = document.getElementById('barrage-arena');
+            const grid = document.getElementById('barrage-cards-grid');
+            const globalAdmin = document.getElementById('barrage-global-admin');
+
+            if (globalAdmin) {
+                globalAdmin.style.display = isAdmin ? 'flex' : 'none';
+            }
+
+            if (!tournamentData.barrage || !tournamentData.barrage.active || !tournamentData.barrage.entries || tournamentData.barrage.entries.length === 0) {
+                arena.classList.remove('active');
+                grid.innerHTML = '';
+                return;
+            }
+
+            arena.classList.add('active');
+            grid.innerHTML = '';
+
+            tournamentData.barrage.entries.forEach(entry => {
+                const shooter = tournamentData.shooters.find(s => s.id === entry.shooterId);
+                const sName = shooter ? shooter.name : `رامي ${entry.shooterId}`;
+                const shots = entry.shots || [];
+                const hits = shots.filter(x => x === 1).length;
+                const hasMiss = shots.includes(0);
+
+                const card = document.createElement('div');
+                card.className = 'barrage-card' + (entry.isWinner ? ' is-winner' : (hasMiss ? ' is-out' : ''));
+
+                let shotsHtml = '';
+                if (shots.length === 0) {
+                    shotsHtml = '<span style="font-size:0.75rem; color:#64748b;">بانتظار الطبق الأول...</span>';
+                } else {
+                    shots.forEach(st => {
+                        if (st === 1) shotsHtml += '<span class="b-shot hit">✓</span>';
+                        else shotsHtml += '<span class="b-shot miss">✕</span>';
+                    });
+                }
+
+                card.innerHTML = `
+                    <div class="barrage-top">
+                        <div class="barrage-shooter-info">
+                            <span class="rank-number">${entry.shooterId}</span>
+                            <span>${sName}</span>
+                            ${entry.isWinner ? '<span style="color:#34d399; font-size:0.8rem;">🏆 الفائز</span>' : ''}
+                        </div>
+                        <div class="barrage-score-pill">+${hits}</div>
+                    </div>
+                    <div class="barrage-shots-strip">${shotsHtml}</div>
+                    <div class="barrage-admin-controls">
+                        <button class="btn" style="background:#059669; color:white; padding:5px 9px;" onclick="recordBarrageShot(${entry.shooterId}, 1)">+1 بونو</button>
+                        <button class="btn" style="background:#dc2626; color:white; padding:5px 9px;" onclick="recordBarrageShot(${entry.shooterId}, 0)">✕ زيرو</button>
+                        <button class="btn" style="padding:5px 8px;" onclick="undoBarrageShot(${entry.shooterId})" title="تراجع عن آخر طبق">↩</button>
+                        <button class="btn btn-gold" style="padding:5px 9px; margin-right:auto;" onclick="toggleBarrageWinner(${entry.shooterId})">
+                            ${entry.isWinner ? 'إلغاء التتويج' : '🏆 تتويج'}
+                        </button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+        /* ============================================================ */
 
         function renderScoreboard() {
             const tbody = document.getElementById('scores-tbody');
@@ -1104,12 +1477,17 @@
                 const activeScores = shooter.scores.slice(0, targetsPerRound);
                 const bonoCount = activeScores.filter(s => s === 1).length;
                 const shotsFired = activeScores.filter(s => s === 1 || s === 0).length;
-                return { ...shooter, originalIndex, bonoCount, shotsFired };
+                const bEntry = getBarrageEntry(shooter.id);
+                const bHits = bEntry && bEntry.shots ? bEntry.shots.filter(x => x === 1).length : -1;
+                const bWinner = bEntry && bEntry.isWinner ? 1 : 0;
+                return { ...shooter, originalIndex, bonoCount, shotsFired, bEntry, bHits, bWinner };
             });
 
             if (sortByScore) {
                 displayList.sort((a, b) => {
                     if (b.bonoCount !== a.bonoCount) return b.bonoCount - a.bonoCount;
+                    if (b.bWinner !== a.bWinner) return b.bWinner - a.bWinner;
+                    if (b.bHits !== a.bHits) return b.bHits - a.bHits;
                     return a.id - b.id;
                 });
             }
@@ -1125,6 +1503,15 @@
                 else if (penaltyVal === 2) penaltySymbol = '⚠️⚠️';
                 else if (penaltyVal === 3) { penaltySymbol = '🔺'; isDisqualified = true; }
 
+                let barrageBadgeHtml = '';
+                if (shooter.bEntry) {
+                    if (shooter.bEntry.isWinner) {
+                        barrageBadgeHtml = `<span class="barrage-badge-inline winner">🏆 باراج +${shooter.bHits}</span>`;
+                    } else {
+                        barrageBadgeHtml = `<span class="barrage-badge-inline">⚔️ +${shooter.bHits}</span>`;
+                    }
+                }
+
                 const tr = document.createElement('tr');
                 let rowHtml = `
                     <td class="sticky-col">
@@ -1132,6 +1519,7 @@
                             <div class="shooter-name-wrapper">
                                 <span class="rank-number">${shooter.id}</span>
                                 <span class="shooter-name ${isDisqualified ? 'disqualified' : ''}" title="${nameDisplay}">${nameDisplay}</span>
+                                ${barrageBadgeHtml}
                                 ${penaltySymbol ? `<span class="penalty-badge" title="عقوبة">${penaltySymbol}</span>` : ''}
                             </div>
                             <button class="penalty-btn" onclick="cyclePenalty(${origIdx})" title="تغيير العقوبة">⚖️</button>
@@ -1264,6 +1652,7 @@
                 document.body.classList.add('viewer-mode');
                 document.getElementById('auth-btn').innerHTML = '<span>🔒 لوحة الحكم</span>';
                 document.getElementById('admin-actions-bar').style.display = 'none';
+                renderBarrageArena();
                 renderScoreboard();
             } else {
                 openPinModal();
@@ -1284,6 +1673,7 @@
                 document.getElementById('auth-btn').innerHTML = '<span>🔓 خروج الإدارة</span>';
                 document.getElementById('admin-actions-bar').style.display = 'flex';
                 closeModal('pin-modal');
+                renderBarrageArena();
                 renderScoreboard();
             } else {
                 alert('كلمة المرور غير صحيحة!');
@@ -1313,16 +1703,18 @@
                     shooter.name = val !== "" ? val : `رامي ${shooter.id}`;
                 }
             });
+            renderBarrageArena();
             renderScoreboard();
             saveData();
             closeModal('names-modal');
         }
 
         function confirmResetAll() {
-            if (confirm("هل أنت متأكد من تصفير الجولة بالكامل لنادي الأبطال؟")) {
+            if (confirm("هل أنت متأكد من تصفير الجولة بالكامل (بما فيها الباراج) لنادي الأبطال؟")) {
                 const count = tournamentData.shooters.length;
                 const currentRefs = tournamentData.referees || [];
                 tournamentData = getBlankTournament(count, targetsPerRound, currentRefs);
+                renderBarrageArena();
                 renderScoreboard();
                 saveData();
             }
@@ -1347,11 +1739,16 @@
                 const bono = activeScores.filter(x => x === 1).length;
                 const fired = activeScores.filter(x => x === 1 || x === 0).length;
                 const accuracy = fired > 0 ? Math.round((bono / fired) * 100) : 0;
+                const bEntry = getBarrageEntry(s.id);
+                const bHits = bEntry && bEntry.shots ? bEntry.shots.filter(x => x === 1).length : -1;
+                const bWinner = bEntry && bEntry.isWinner ? 1 : 0;
                 totalBonoAll += bono;
                 totalFiredAll += fired;
-                return { ...s, bono, fired, accuracy };
+                return { ...s, bono, fired, accuracy, bEntry, bHits, bWinner };
             }).sort((a, b) => {
                 if (b.bono !== a.bono) return b.bono - a.bono;
+                if (b.bWinner !== a.bWinner) return b.bWinner - a.bWinner;
+                if (b.bHits !== a.bHits) return b.bHits - a.bHits;
                 return a.id - b.id;
             });
 
@@ -1393,13 +1790,25 @@
                 else if (s.penalty === 2) penaltyNotes = '⚠️⚠️ إنذار ثانٍ';
                 else if (s.penalty === 3) penaltyNotes = '🔺 استبعاد';
 
+                let barrageSubHtml = '';
+                if (s.bEntry) {
+                    if (s.bEntry.isWinner) {
+                        barrageSubHtml = `<span class="report-barrage-note">🏆 فائز بالباراج (+${s.bHits})</span>`;
+                    } else {
+                        barrageSubHtml = `<span class="report-barrage-note">⚔️ مشارك بالباراج (+${s.bHits})</span>`;
+                    }
+                }
+
                 const tr = document.createElement('tr');
                 if (rankClass) tr.className = rankClass;
                 tr.innerHTML = `
                     <td style="font-weight:900;">${rankBadge}</td>
                     <td>#${s.id}</td>
                     <td style="font-weight:800; text-align:right;">${s.name}</td>
-                    <td style="font-size:1rem; font-weight:900; color:#0f172a;">${s.bono} / ${targetsPerRound}</td>
+                    <td style="font-size:1rem; font-weight:900; color:#0f172a;">
+                        ${s.bono} / ${targetsPerRound}
+                        ${barrageSubHtml}
+                    </td>
                     <td style="font-weight:700;">${s.accuracy}%</td>
                     <td>${s.fired} / ${targetsPerRound}</td>
                     <td style="font-weight:700;">${penaltyNotes}</td>
@@ -1489,6 +1898,22 @@
                             tournamentData.referees = [];
                         }
 
+                        if (val.barrage && val.barrage.active && val.barrage.entries) {
+                            const rawEntries = Array.isArray(val.barrage.entries)
+                                ? val.barrage.entries
+                                : Object.values(val.barrage.entries);
+                            tournamentData.barrage = {
+                                active: true,
+                                entries: rawEntries.map(e => ({
+                                    shooterId: Number(e.shooterId),
+                                    shots: e.shots ? (Array.isArray(e.shots) ? e.shots : Object.values(e.shots)) : [],
+                                    isWinner: Boolean(e.isWinner)
+                                }))
+                            };
+                        } else {
+                            tournamentData.barrage = { active: false, entries: [] };
+                        }
+
                         const loadedShooters = [];
                         const keys = Object.keys(val.shooters);
                         keys.forEach((key, idx) => {
@@ -1507,6 +1932,7 @@
                         });
                         tournamentData.shooters = loadedShooters;
                         renderTableHeaders();
+                        renderBarrageArena();
                         renderScoreboard();
                         renderRefereesSection();
                         updateCloudStatusUI(true);
@@ -1540,6 +1966,16 @@
                 const safePayload = {
                     targetsCount: targetsPerRound,
                     referees: tournamentData.referees || [],
+                    barrage: (tournamentData.barrage && tournamentData.barrage.active)
+                        ? {
+                            active: true,
+                            entries: tournamentData.barrage.entries.map(e => ({
+                                shooterId: e.shooterId,
+                                shots: e.shots || [],
+                                isWinner: Boolean(e.isWinner)
+                            }))
+                        }
+                        : { active: false, entries: [] },
                     shooters: {}
                 };
                 tournamentData.shooters.forEach((s, idx) => {
