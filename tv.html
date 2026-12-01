@@ -27,14 +27,8 @@
             overflow: hidden;
         }
 
-        .header-right {
-            float: right;
-        }
-
-        .header-left {
-            float: left;
-            padding-top: 4px;
-        }
+        .header-right { float: right; }
+        .header-left { float: left; padding-top: 4px; }
 
         .title {
             font-size: 22px;
@@ -78,13 +72,8 @@
             margin-left: 6px;
         }
 
-        .dot-ok {
-            background-color: #10b981;
-        }
-
-        .dot-err {
-            background-color: #ef4444;
-        }
+        .dot-ok { background-color: #10b981; }
+        .dot-err { background-color: #ef4444; }
 
         .btn-sort {
             background-color: #f59e0b;
@@ -107,13 +96,10 @@
             color: #cbd5e1;
         }
 
-        .legend span {
-            margin-left: 16px;
-        }
+        .legend span { margin-left: 16px; }
 
-        .box-b {
+        .box-b, .box-z {
             display: inline-block;
-            background-color: #10b981;
             color: #fff;
             width: 18px;
             height: 18px;
@@ -124,17 +110,87 @@
             margin-left: 4px;
         }
 
-        .box-z {
-            display: inline-block;
-            background-color: #ef4444;
-            color: #fff;
-            width: 18px;
-            height: 18px;
-            text-align: center;
-            line-height: 18px;
-            border-radius: 3px;
+        .box-b { background-color: #10b981; }
+        .box-z { background-color: #ef4444; }
+
+        /* بطاقة الباراج على التلفزيون */
+        .tv-barrage-box {
+            display: none;
+            background-color: #1c1917;
+            border: 2px solid #f59e0b;
+            border-radius: 10px;
+            padding: 10px 16px;
+            margin-bottom: 10px;
+        }
+
+        .tv-barrage-title {
+            font-size: 16px;
             font-weight: bold;
+            color: #fbbf24;
+            margin-bottom: 8px;
+        }
+
+        .tv-barrage-row {
+            display: inline-block;
+            background-color: #131b2a;
+            border: 1px solid #334155;
+            border-radius: 8px;
+            padding: 8px 12px;
+            margin-left: 10px;
+            margin-bottom: 6px;
+            vertical-align: top;
+        }
+
+        .tv-barrage-row.win {
+            border: 2px solid #10b981;
+            background-color: #064e3b;
+        }
+
+        .tv-b-name {
+            font-size: 15px;
+            font-weight: bold;
+            color: #ffffff;
+            margin-bottom: 5px;
+        }
+
+        .tv-b-score {
+            background-color: #f59e0b;
+            color: #0b0f17;
+            padding: 1px 7px;
+            border-radius: 4px;
+            font-size: 14px;
+            margin-right: 6px;
+        }
+
+        .tv-b-shot {
+            display: inline-block;
+            width: 22px;
+            height: 22px;
+            line-height: 22px;
+            text-align: center;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 13px;
+            color: #ffffff;
             margin-left: 4px;
+        }
+
+        .tv-b-hit { background-color: #10b981; }
+        .tv-b-miss { background-color: #ef4444; }
+
+        .inline-b-tag {
+            display: inline-block;
+            background-color: #92400e;
+            color: #fde68a;
+            font-size: 11px;
+            padding: 1px 5px;
+            border-radius: 4px;
+            margin-right: 5px;
+        }
+
+        .inline-b-tag.win {
+            background-color: #065f46;
+            color: #6ee7b7;
         }
 
         .table-container {
@@ -167,14 +223,12 @@
             vertical-align: middle;
         }
 
-        tr:nth-child(even) {
-            background-color: #162032;
-        }
+        tr:nth-child(even) { background-color: #162032; }
 
         .col-name {
             text-align: right;
             padding: 6px 10px;
-            min-width: 180px;
+            min-width: 205px;
             background-color: #192438;
             border-left: 2px solid #334155;
             white-space: nowrap;
@@ -214,13 +268,8 @@
             color: #ffffff;
         }
 
-        .cell-bono {
-            background-color: #10b981;
-        }
-
-        .cell-zero {
-            background-color: #ef4444;
-        }
+        .cell-bono { background-color: #10b981; }
+        .cell-zero { background-color: #ef4444; }
 
         .col-total {
             min-width: 70px;
@@ -237,6 +286,33 @@
         .shots-sub {
             font-size: 11px;
             color: #94a3b8;
+        }
+
+        .refs-box {
+            background-color: #131b2a;
+            border: 2px solid #233148;
+            border-radius: 10px;
+            padding: 10px 16px;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+
+        .refs-title {
+            color: #f59e0b;
+            font-weight: bold;
+            margin-bottom: 6px;
+        }
+
+        .ref-tag {
+            display: inline-block;
+            background-color: #1e293b;
+            border: 1px solid #334155;
+            padding: 4px 12px;
+            border-radius: 6px;
+            margin-left: 8px;
+            margin-top: 4px;
+            font-weight: bold;
+            color: #ffffff;
         }
     </style>
 </head>
@@ -264,6 +340,12 @@
         <span>🔺 استبعاد</span>
     </div>
 
+    <!-- بطاقة الباراج الحية -->
+    <div class="tv-barrage-box" id="tv-barrage-box">
+        <div class="tv-barrage-title">⚔️ جولة كسر التعادل (الباراج - Shoot-Off)</div>
+        <div id="tv-barrage-list"></div>
+    </div>
+
     <div class="table-container">
         <table>
             <thead>
@@ -281,13 +363,19 @@
         </table>
     </div>
 
+    <div class="refs-box">
+        <div class="refs-title" id="tv-refs-title">هيئة التحكيم المعتمدة:</div>
+        <div id="tv-refs-list">جاري التحميل...</div>
+    </div>
+
     <script>
         var DB_URL = "https://shooting-scorebord-default-rtdb.firebaseio.com/champions_club_tournament.json";
         var TARGETS = 25;
         var sortByScore = false;
         var currentShooters = [];
+        var currentRefs = [];
+        var currentBarrage = { active: false, entries: [] };
 
-        // بناء عناوين الأعمدة الـ 25
         function initHeader() {
             var tr = document.getElementById("table-head-row");
             var html = '<th class="col-name">اسم الرامي (#)</th>';
@@ -301,11 +389,7 @@
         function toggleSort() {
             sortByScore = !sortByScore;
             var btn = document.getElementById("sort-btn");
-            if (sortByScore) {
-                btn.innerHTML = "الترتيب: حسب الأعلى نتيجة";
-            } else {
-                btn.innerHTML = "الترتيب: حسب الرقم (#)";
-            }
+            btn.innerHTML = sortByScore ? "الترتيب: حسب الأعلى نتيجة" : "الترتيب: حسب الرقم (#)";
             renderTable();
         }
 
@@ -317,7 +401,7 @@
             if (h < 10) h = "0" + h;
             if (m < 10) m = "0" + m;
             if (s < 10) s = "0" + s;
-            document.getElementById("clock-text").innerHTML = "لوحة النتائج المباشرة (25 طبق) | آخر تحديث: " + h + ":" + m + ":" + s;
+            document.getElementById("clock-text").innerHTML = "لوحة النتائج المباشرة (" + TARGETS + " طبق) | آخر تحديث: " + h + ":" + m + ":" + s;
         }
 
         function setStatus(ok, msg) {
@@ -329,10 +413,9 @@
 
         function fetchScores() {
             var xhr = new XMLHttpRequest();
-            // إضافة رقم عشوائي لمنع الكاش في المتصفحات القديمة
             var urlWithNoCache = DB_URL + "?t=" + new Date().getTime();
             xhr.open("GET", urlWithNoCache, true);
-            xhr.timeout = 5000;
+            xhr.timeout = 4500;
 
             xhr.onreadystatechange = function() {
                 if (xhr.readyState === 4) {
@@ -340,8 +423,46 @@
                         try {
                             var data = JSON.parse(xhr.responseText);
                             if (data && data.shooters) {
+                                if (data.targetsCount && Number(data.targetsCount) >= 1) {
+                                    var newTargets = Number(data.targetsCount);
+                                    if (newTargets !== TARGETS) {
+                                        TARGETS = newTargets;
+                                        initHeader();
+                                    }
+                                }
+                                currentRefs = [];
+                                if (data.referees) {
+                                    var rKeys = Object.keys(data.referees);
+                                    for (var r = 0; r < rKeys.length; r++) {
+                                        currentRefs.push(data.referees[rKeys[r]]);
+                                    }
+                                }
+                                currentBarrage = { active: false, entries: [] };
+                                if (data.barrage && data.barrage.active && data.barrage.entries) {
+                                    var bKeys = Object.keys(data.barrage.entries);
+                                    var bArr = [];
+                                    for (var b = 0; b < bKeys.length; b++) {
+                                        var item = data.barrage.entries[bKeys[b]];
+                                        var shArr = [];
+                                        if (item.shots) {
+                                            var sKeys = Object.keys(item.shots);
+                                            for (var k = 0; k < sKeys.length; k++) {
+                                                shArr.push(item.shots[sKeys[k]]);
+                                            }
+                                        }
+                                        bArr.push({
+                                            shooterId: Number(item.shooterId),
+                                            shots: shArr,
+                                            isWinner: Boolean(item.isWinner)
+                                        });
+                                    }
+                                    currentBarrage = { active: true, entries: bArr };
+                                }
+
                                 parseShooters(data.shooters);
+                                renderBarrageTV();
                                 renderTable();
+                                renderRefs();
                                 updateClock();
                                 setStatus(true, "متصل ومحدث لحظياً");
                             } else {
@@ -361,6 +482,55 @@
             };
 
             xhr.send();
+        }
+
+        function findBarrageEntry(shooterId) {
+            if (!currentBarrage || !currentBarrage.active) return null;
+            for (var i = 0; i < currentBarrage.entries.length; i++) {
+                if (currentBarrage.entries[i].shooterId === shooterId) {
+                    return currentBarrage.entries[i];
+                }
+            }
+            return null;
+        }
+
+        function renderBarrageTV() {
+            var box = document.getElementById("tv-barrage-box");
+            var listEl = document.getElementById("tv-barrage-list");
+            if (!currentBarrage || !currentBarrage.active || currentBarrage.entries.length === 0) {
+                box.style.display = "none";
+                listEl.innerHTML = "";
+                return;
+            }
+            box.style.display = "block";
+            var html = "";
+            for (var i = 0; i < currentBarrage.entries.length; i++) {
+                var e = currentBarrage.entries[i];
+                var sName = "رامي " + e.shooterId;
+                for (var j = 0; j < currentShooters.length; j++) {
+                    if (currentShooters[j].id === e.shooterId) {
+                        sName = currentShooters[j].name;
+                        break;
+                    }
+                }
+                var hits = 0;
+                var shotsHtml = "";
+                for (var k = 0; k < e.shots.length; k++) {
+                    if (e.shots[k] === 1) {
+                        hits++;
+                        shotsHtml += '<span class="tv-b-shot tv-b-hit">✓</span>';
+                    } else {
+                        shotsHtml += '<span class="tv-b-shot tv-b-miss">✕</span>';
+                    }
+                }
+                if (shotsHtml === "") shotsHtml = '<span style="font-size:12px; color:#94a3b8;">بانتظار الرمي...</span>';
+
+                html += '<div class="tv-barrage-row' + (e.isWinner ? ' win' : '') + '">';
+                html += '<div class="tv-b-name">#' + e.shooterId + ' ' + sName + ' <span class="tv-b-score">+' + hits + '</span>' + (e.isWinner ? ' 🏆' : '') + '</div>';
+                html += '<div>' + shotsHtml + '</div>';
+                html += '</div>';
+            }
+            listEl.innerHTML = html;
         }
 
         function parseShooters(rawShooters) {
@@ -385,16 +555,46 @@
                     }
                 }
 
+                var sId = item.id || (i + 1);
+                var bEnt = findBarrageEntry(sId);
+                var bHits = -1;
+                var bWin = 0;
+                if (bEnt) {
+                    bHits = 0;
+                    for (var b = 0; b < bEnt.shots.length; b++) {
+                        if (bEnt.shots[b] === 1) bHits++;
+                    }
+                    bWin = bEnt.isWinner ? 1 : 0;
+                }
+
                 list.push({
-                    id: item.id || (i + 1),
+                    id: sId,
                     name: item.name || ("رامي " + (i + 1)),
                     penalty: item.penalty || 0,
                     scores: scoresArr,
                     bono: bono,
-                    fired: fired
+                    fired: fired,
+                    bEnt: bEnt,
+                    bHits: bHits,
+                    bWin: bWin
                 });
             }
             currentShooters = list;
+        }
+
+        function renderRefs() {
+            var titleEl = document.getElementById("tv-refs-title");
+            var listEl = document.getElementById("tv-refs-list");
+            titleEl.innerHTML = "هيئة التحكيم المعتمدة (عدد الحكام: " + currentRefs.length + "):";
+            if (currentRefs.length === 0) {
+                listEl.innerHTML = '<span style="color:#94a3b8;">لم يتم تحديد أسماء الحكام</span>';
+                return;
+            }
+            var html = "";
+            for (var i = 0; i < currentRefs.length; i++) {
+                html += '<span class="ref-tag">' + (i + 1) + '. ' + currentRefs[i] + '</span>';
+            }
+            listEl.innerHTML = html;
         }
 
         function renderTable() {
@@ -405,6 +605,8 @@
             if (sortByScore) {
                 list.sort(function(a, b) {
                     if (b.bono !== a.bono) return b.bono - a.bono;
+                    if (b.bWin !== a.bWin) return b.bWin - a.bWin;
+                    if (b.bHits !== a.bHits) return b.bHits - a.bHits;
                     return a.id - b.id;
                 });
             } else {
@@ -419,19 +621,20 @@
                 var penHtml = "";
                 var nameClass = "shooter-title";
 
-                if (s.penalty === 1) {
-                    penHtml = " ⚠️";
-                } else if (s.penalty === 2) {
-                    penHtml = " ⚠️⚠️";
-                } else if (s.penalty === 3) {
-                    penHtml = " 🔺";
-                    nameClass = "shooter-title disqualified";
+                if (s.penalty === 1) penHtml = " ⚠️";
+                else if (s.penalty === 2) penHtml = " ⚠️⚠️";
+                else if (s.penalty === 3) { penHtml = " 🔺"; nameClass = "shooter-title disqualified"; }
+
+                var bTag = "";
+                if (s.bEnt) {
+                    if (s.bEnt.isWinner) bTag = '<span class="inline-b-tag win">🏆 +' + s.bHits + '</span>';
+                    else bTag = '<span class="inline-b-tag">⚔️ +' + s.bHits + '</span>';
                 }
 
                 html += '<tr>';
                 html += '<td class="col-name">';
                 html += '<span class="shooter-id">' + s.id + '</span>';
-                html += '<span class="' + nameClass + '">' + s.name + '</span>' + penHtml;
+                html += '<span class="' + nameClass + '">' + s.name + '</span>' + bTag + penHtml;
                 html += '</td>';
 
                 for (var t = 0; t < TARGETS; t++) {
@@ -460,7 +663,7 @@
 
         initHeader();
         fetchScores();
-        setInterval(fetchScores, 2000);
+        setInterval(fetchScores, 1000);
     </script>
 </body>
 </html>
