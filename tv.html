@@ -28,12 +28,19 @@
         }
 
         .header-right { float: right; }
-        .header-left { float: left; padding-top: 4px; }
+        .header-left { float: left; padding-top: 8px; }
 
         .title {
-            font-size: 22px;
+            font-size: 21px;
             font-weight: bold;
             color: #ffffff;
+        }
+
+        .tournament-name-tv {
+            font-size: 20px;
+            font-weight: bold;
+            color: #f59e0b;
+            margin-top: 4px;
         }
 
         .live-tag {
@@ -113,7 +120,6 @@
         .box-b { background-color: #10b981; }
         .box-z { background-color: #ef4444; }
 
-        /* بطاقة الباراج على التلفزيون */
         .tv-barrage-box {
             display: none;
             background-color: #1c1917;
@@ -321,7 +327,8 @@
     <div class="header">
         <div class="header-right">
             <div class="title">نادي الأبطال للرماية والصيد <span class="live-tag">بث مباشر</span></div>
-            <div class="subtitle" id="clock-text">لوحة النتائج الرسمية - بطولة 25 طبق</div>
+            <div class="tournament-name-tv" id="tv-tournament-title">بطولة الرماية المفتوحة</div>
+            <div class="subtitle" id="clock-text">لوحة النتائج المباشرة - 25 طبق</div>
         </div>
         <div class="header-left">
             <div class="status-box">
@@ -340,7 +347,6 @@
         <span>🔺 استبعاد</span>
     </div>
 
-    <!-- بطاقة الباراج الحية -->
     <div class="tv-barrage-box" id="tv-barrage-box">
         <div class="tv-barrage-title">⚔️ جولة كسر التعادل (الباراج - Shoot-Off)</div>
         <div id="tv-barrage-list"></div>
@@ -401,7 +407,7 @@
             if (h < 10) h = "0" + h;
             if (m < 10) m = "0" + m;
             if (s < 10) s = "0" + s;
-            document.getElementById("clock-text").innerHTML = "لوحة النتائج المباشرة (" + TARGETS + " طبق) | آخر تحديث: " + h + ":" + m + ":" + s;
+            document.getElementById("clock-text").innerHTML = "نظام الجولة (" + TARGETS + " طبق) | آخر تحديث: " + h + ":" + m + ":" + s;
         }
 
         function setStatus(ok, msg) {
@@ -423,6 +429,9 @@
                         try {
                             var data = JSON.parse(xhr.responseText);
                             if (data && data.shooters) {
+                                var tName = (data.tournamentTitle && data.tournamentTitle !== "") ? data.tournamentTitle : "بطولة الرماية المفتوحة";
+                                document.getElementById("tv-tournament-title").innerHTML = tName;
+
                                 if (data.targetsCount && Number(data.targetsCount) >= 1) {
                                     var newTargets = Number(data.targetsCount);
                                     if (newTargets !== TARGETS) {
