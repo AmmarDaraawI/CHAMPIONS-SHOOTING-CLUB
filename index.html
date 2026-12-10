@@ -62,8 +62,8 @@
         }
 
         .target-icon {
-            width: 44px;
-            height: 44px;
+            width: 48px;
+            height: 48px;
             border-radius: 50%;
             background: radial-gradient(circle, #f97316 25%, #1e293b 26%, #1e293b 50%, #f97316 51%, #f97316 75%, #1e293b 76%);
             border: 2px solid #ea580c;
@@ -71,6 +71,7 @@
             align-items: center;
             justify-content: center;
             box-shadow: 0 0 16px rgba(249, 115, 22, 0.35);
+            flex-shrink: 0;
         }
 
         .header-title h1 {
@@ -79,6 +80,15 @@
             display: flex;
             align-items: center;
             gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .tournament-banner-title {
+            font-size: 1.15rem;
+            font-weight: 900;
+            color: var(--gold-accent);
+            margin-top: 3px;
+            letter-spacing: 0.2px;
         }
 
         .live-badge {
@@ -663,6 +673,48 @@
             outline: none;
         }
 
+        /* خيارات نافذة التصفير */
+        .reset-option-btn {
+            width: 100%;
+            text-align: right;
+            background: #0b0f17;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 14px 16px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            transition: border-color 0.2s, background 0.2s;
+        }
+
+        .reset-option-btn:hover {
+            background: #1e293b;
+            border-color: #f59e0b;
+        }
+
+        .reset-option-btn.danger:hover {
+            border-color: #ef4444;
+            background: rgba(239, 68, 68, 0.12);
+        }
+
+        .reset-opt-title {
+            font-size: 0.95rem;
+            font-weight: 800;
+            color: #f8fafc;
+        }
+
+        .reset-option-btn.danger .reset-opt-title {
+            color: #f87171;
+        }
+
+        .reset-opt-desc {
+            font-size: 0.78rem;
+            color: #94a3b8;
+            line-height: 1.4;
+        }
+
         .names-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
@@ -751,15 +803,15 @@
                 print-color-adjust: exact;
             }
             .banner-right h2 {
-                font-size: 1.5rem;
+                font-size: 1.45rem;
                 font-weight: 900;
                 color: #ffffff !important;
                 margin-bottom: 4px;
             }
             .banner-right p {
-                font-size: 0.9rem;
+                font-size: 1.05rem;
                 color: #f59e0b !important;
-                font-weight: 700;
+                font-weight: 800;
             }
             .banner-left {
                 text-align: left;
@@ -889,7 +941,8 @@
             </div>
             <div class="header-title">
                 <h1>نادي الأبطال للرماية والصيد <span class="live-badge"><span class="live-dot"></span> مباشر</span></h1>
-                <div class="header-subtitle" id="live-time-stamp">بطولة الرماية المفتوحة (25 طبق)</div>
+                <div class="tournament-banner-title" id="tournament-title-display">بطولة الرماية المفتوحة</div>
+                <div class="header-subtitle" id="live-time-stamp">نظام الجولة: 25 طبق</div>
             </div>
         </div>
 
@@ -943,8 +996,14 @@
         </div>
 
         <div id="admin-actions-bar" style="display:none; gap:6px; flex-wrap:wrap;">
+            <button class="btn btn-gold" onclick="openTitleModal()">
+                <span>🏆 اسم البطولة</span>
+            </button>
+            <button class="btn" style="background:#0d9488; color:white;" onclick="shuffleShootersOrder()">
+                <span>🎲 قرعة عشوائية</span>
+            </button>
             <button class="btn btn-gold" onclick="openBarrageModal()">
-                <span>⚔️ الباراج (Shoot-Off)</span>
+                <span>⚔️ الباراج</span>
             </button>
             <button class="btn" style="background:#0284c7; color:white;" onclick="addShooter()">
                 <span>➕ رامٍ</span>
@@ -967,13 +1026,13 @@
             <button class="btn btn-cloud" onclick="openCloudConfigModal()">
                 <span>☁️ السحابة</span>
             </button>
-            <button class="btn" style="background:#b91c1c; color:white;" onclick="confirmResetAll()">
+            <button class="btn" style="background:#b91c1c; color:white;" onclick="openResetModal()">
                 <span>⚠️ تصفير</span>
             </button>
         </div>
     </div>
 
-    <!-- بطاقة مواجهة الباراج المباشرة (تظهر عند تفعيل الباراج) -->
+    <!-- بطاقة مواجهة الباراج المباشرة -->
     <div class="barrage-arena" id="barrage-arena">
         <div class="barrage-header">
             <div class="barrage-title">
@@ -1017,7 +1076,7 @@
         <div class="modern-report-banner">
             <div class="banner-right">
                 <h2>نادي الأبطال للرماية والصيد</h2>
-                <p>التقرير الرسمي المعتمد لنتائج البطولة المفتوحة</p>
+                <p id="report-tournament-name">بطولة الرماية المفتوحة</p>
             </div>
             <div class="banner-left" id="report-meta-info"></div>
         </div>
@@ -1052,6 +1111,33 @@
         </div>
     </div>
 
+    <!-- نافذة خيارات التصفير -->
+    <div class="modal-overlay" id="reset-modal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3>⚠️ خيارات تصفير الجولة</h3>
+                <button class="modal-close" onclick="closeModal('reset-modal')">✕</button>
+            </div>
+            <p style="font-size:0.82rem; color:#94a3b8; margin-bottom:14px;">
+                اختر نوع التصفير المطلوب (سيطلب منك النظام التأكيد النهائي قبل التنفيذ):
+            </p>
+
+            <button class="reset-option-btn" onclick="executeResetOption('scores_only')">
+                <span class="reset-opt-title">🔄 1. تصفير النتائج والإنذارات فقط</span>
+                <span class="reset-opt-desc">يحذف نقاط الأطباق، الإنذارات، وجولة الباراج، مع الإبقاء على أسماء الرماة والحكام واسم البطولة كما هي.</span>
+            </button>
+
+            <button class="reset-option-btn danger" onclick="executeResetOption('everything')">
+                <span class="reset-opt-title">💥 2. تصفير شامل (حذف كل شيء)</span>
+                <span class="reset-opt-desc">يحذف النقاط والإنذارات والباراج، ويمسح أسماء الرماة ويعيدها إلى الوضع الافتراضي (رامي 1، 2...).</span>
+            </button>
+
+            <div style="display:flex; justify-content:flex-end; margin-top:8px;">
+                <button class="btn" onclick="closeModal('reset-modal')">إغلاق</button>
+            </div>
+        </div>
+    </div>
+
     <!-- نافذة كلمة سر الحكم -->
     <div class="modal-overlay" id="pin-modal">
         <div class="modal-card">
@@ -1066,6 +1152,24 @@
             <div style="display:flex; justify-content:flex-end; gap:8px;">
                 <button class="btn" onclick="closeModal('pin-modal')">إلغاء</button>
                 <button class="btn btn-gold" onclick="verifyAdminPIN()">دخول</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة تعديل اسم البطولة -->
+    <div class="modal-overlay" id="title-modal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3>🏆 تعديل اسم البطولة</h3>
+                <button class="modal-close" onclick="closeModal('title-modal')">✕</button>
+            </div>
+            <div class="input-group">
+                <label>اكتب اسم البطولة ليظهر للجميع وعلى شاشة النادي وفي التقرير:</label>
+                <input type="text" id="tournament-title-input" class="input-text" placeholder="مثال: بطولة كأس الميلاد للرماية...">
+            </div>
+            <div style="display:flex; justify-content:flex-end; gap:8px;">
+                <button class="btn" onclick="closeModal('title-modal')">إلغاء</button>
+                <button class="btn btn-gold" onclick="saveTournamentTitle()">حفظ العنوان</button>
             </div>
         </div>
     </div>
@@ -1157,6 +1261,7 @@
 
     <script>
         const ADMIN_PIN = "102030AAA";
+        const DEFAULT_TOURNAMENT_TITLE = "بطولة الرماية المفتوحة";
         let targetsPerRound = 25;
 
         const DEFAULT_FIREBASE_CONFIG = {
@@ -1173,7 +1278,7 @@
         let dbRef = null;
         let sortByScore = false;
 
-        function getBlankTournament(count = 25, targets = targetsPerRound, refs = ["الحكم الرئيسي"]) {
+        function getBlankTournament(count = 25, targets = targetsPerRound, refs = ["الحكم الرئيسي"], title = DEFAULT_TOURNAMENT_TITLE) {
             const list = [];
             for (let i = 1; i <= count; i++) {
                 list.push({
@@ -1184,6 +1289,7 @@
                 });
             }
             return {
+                tournamentTitle: title,
                 targetsCount: targets,
                 shooters: list,
                 referees: refs,
@@ -1191,9 +1297,10 @@
             };
         }
 
-        let tournamentData = getBlankTournament(25, 25, ["الحكم الرئيسي"]);
+        let tournamentData = getBlankTournament(25, 25, ["الحكم الرئيسي"], DEFAULT_TOURNAMENT_TITLE);
 
         window.addEventListener('DOMContentLoaded', () => {
+            renderTournamentTitle();
             renderTableHeaders();
             renderBarrageArena();
             renderScoreboard();
@@ -1203,11 +1310,75 @@
             setInterval(updateLiveClock, 30000);
         });
 
+        function renderTournamentTitle() {
+            const title = (tournamentData.tournamentTitle && tournamentData.tournamentTitle.trim() !== "")
+                ? tournamentData.tournamentTitle.trim()
+                : DEFAULT_TOURNAMENT_TITLE;
+            const titleEl = document.getElementById('tournament-title-display');
+            if (titleEl) titleEl.textContent = title;
+        }
+
+        function openTitleModal() {
+            if (!isAdmin) return;
+            const current = (tournamentData.tournamentTitle && tournamentData.tournamentTitle.trim() !== "")
+                ? tournamentData.tournamentTitle
+                : DEFAULT_TOURNAMENT_TITLE;
+            document.getElementById('tournament-title-input').value = current;
+            document.getElementById('title-modal').classList.add('active');
+            document.getElementById('tournament-title-input').focus();
+        }
+
+        function saveTournamentTitle() {
+            if (!isAdmin) return;
+            const val = document.getElementById('tournament-title-input').value.trim();
+            tournamentData.tournamentTitle = val !== "" ? val : DEFAULT_TOURNAMENT_TITLE;
+            renderTournamentTitle();
+            saveData();
+            closeModal('title-modal');
+        }
+
+        /* القرعة العشوائية العادلة مع حماية وجود نقاط مسجلة */
+        function shuffleShootersOrder() {
+            if (!isAdmin) return;
+
+            const hasAnyScore = tournamentData.shooters.some(s =>
+                s.scores.slice(0, targetsPerRound).some(sc => sc === 1 || sc === 0)
+            );
+
+            if (hasAnyScore) {
+                alert('⚠️ لا يمكن إجراء القرعة العشوائية بعد بدء الرمي وتسجيل النقاط!\nقم بتصفير النتائج أولاً إذا كنت تريد بدء قرعة جديدة.');
+                return;
+            }
+
+            if (!confirm('🎲 هل تريد إجراء قرعة عشوائية عادلة لإعادة ترتيب كافة الرماة وترقيمهم من جديد؟')) {
+                return;
+            }
+
+            const arr = [...tournamentData.shooters];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                const temp = arr[i];
+                arr[i] = arr[j];
+                arr[j] = temp;
+            }
+
+            arr.forEach((shooter, idx) => {
+                shooter.id = idx + 1;
+            });
+
+            tournamentData.shooters = arr;
+            sortByScore = false;
+            document.getElementById('sort-toggle-btn').innerHTML = '<span>📊 الترتيب: حسب الرقم (#)</span>';
+
+            renderScoreboard();
+            saveData();
+        }
+
         function updateLiveClock() {
             const now = new Date();
             const dateStr = now.toLocaleDateString('ar-EG', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
             const timeStr = now.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
-            document.getElementById('live-time-stamp').textContent = `بطولة الرماية المفتوحة (${targetsPerRound} طبق) | ${dateStr} - ${timeStr}`;
+            document.getElementById('live-time-stamp').textContent = `نظام الجولة: ${targetsPerRound} طبق | ${dateStr} - ${timeStr}`;
         }
 
         function renderTableHeaders() {
@@ -1709,21 +1880,51 @@
             closeModal('names-modal');
         }
 
-        function confirmResetAll() {
-            if (confirm("هل أنت متأكد من تصفير الجولة بالكامل (بما فيها الباراج) لنادي الأبطال؟")) {
-                const count = tournamentData.shooters.length;
-                const currentRefs = tournamentData.referees || [];
-                tournamentData = getBlankTournament(count, targetsPerRound, currentRefs);
-                renderBarrageArena();
-                renderScoreboard();
-                saveData();
+        /* ================= نظام خيارات التصفير المزدوج ================= */
+        function openResetModal() {
+            if (!isAdmin) return;
+            document.getElementById('reset-modal').classList.add('active');
+        }
+
+        function executeResetOption(mode) {
+            if (!isAdmin) return;
+
+            if (mode === 'scores_only') {
+                if (confirm('هل أنت متأكد من تصفير النتائج والإنذارات والباراج فقط (مع الإبقاء على الأسماء)؟')) {
+                    tournamentData.shooters.forEach(s => {
+                        s.penalty = 0;
+                        s.scores = Array(targetsPerRound).fill(-1);
+                    });
+                    tournamentData.barrage = { active: false, entries: [] };
+                    closeModal('reset-modal');
+                    renderBarrageArena();
+                    renderScoreboard();
+                    saveData();
+                }
+            } else if (mode === 'everything') {
+                if (confirm('⚠️ تحذير: هل أنت متأكد من التصفير الشامل وحذف جميع أسماء الرماة والنتائج؟')) {
+                    const count = tournamentData.shooters.length;
+                    const currentRefs = tournamentData.referees || [];
+                    tournamentData = getBlankTournament(count, targetsPerRound, currentRefs, DEFAULT_TOURNAMENT_TITLE);
+                    closeModal('reset-modal');
+                    renderTournamentTitle();
+                    renderBarrageArena();
+                    renderScoreboard();
+                    saveData();
+                }
             }
         }
+        /* ============================================================== */
 
         function generateOfficialReport() {
             const now = new Date();
             const dateStr = now.toLocaleDateString('ar-EG', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
             const timeStr = now.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
+
+            const tName = (tournamentData.tournamentTitle && tournamentData.tournamentTitle.trim() !== "")
+                ? tournamentData.tournamentTitle.trim()
+                : DEFAULT_TOURNAMENT_TITLE;
+            document.getElementById('report-tournament-name').textContent = tName;
 
             document.getElementById('report-meta-info').innerHTML = `
                 <div><strong>التاريخ:</strong> ${dateStr}</div>
@@ -1885,6 +2086,10 @@
                 dbRef.on('value', (snapshot) => {
                     const val = snapshot.val();
                     if (val && val.shooters) {
+                        tournamentData.tournamentTitle = (val.tournamentTitle && val.tournamentTitle.trim() !== "")
+                            ? val.tournamentTitle
+                            : DEFAULT_TOURNAMENT_TITLE;
+
                         if (val.targetsCount && Number(val.targetsCount) >= 1) {
                             targetsPerRound = Number(val.targetsCount);
                         }
@@ -1931,6 +2136,7 @@
                             });
                         });
                         tournamentData.shooters = loadedShooters;
+                        renderTournamentTitle();
                         renderTableHeaders();
                         renderBarrageArena();
                         renderScoreboard();
@@ -1964,6 +2170,7 @@
         function saveData() {
             if (dbRef && isAdmin) {
                 const safePayload = {
+                    tournamentTitle: tournamentData.tournamentTitle || DEFAULT_TOURNAMENT_TITLE,
                     targetsCount: targetsPerRound,
                     referees: tournamentData.referees || [],
                     barrage: (tournamentData.barrage && tournamentData.barrage.active)
